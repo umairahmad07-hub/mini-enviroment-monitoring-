@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Environmental Monitoring Web GIS</title>
+
+  <!-- OpenLayers (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ol@v9.2.4/dist/ol.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌍</span>
+      <div>
+        <h1>Mini Environmental Monitoring Web GIS</h1>
+        <p>Live weather from the Open-Meteo API &middot; Built with OpenLayers</p>
+      </div>
+    </div>
+    <div class="search">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="Search any place (e.g. Murree, Lahore, Quetta)…" autocomplete="off" />
+      <button id="searchClear" class="search-clear hidden" aria-label="Clear">×</button>
+      <ul id="searchResults" class="search-results hidden"></ul>
+    </div>
+    <button id="refreshBtn" class="btn" title="Reload weather data">⟳ Refresh</button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Monitoring Stations</h2>
+        <div id="cards" class="cards">
+          <div class="loading">Loading weather data…</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Temperature Legend</h2>
+        <ul class="legend">
+          <li><span class="dot" style="background:#2b7bff"></span> Cold &lt; 15 °C</li>
+          <li><span class="dot" style="background:#22b573"></span> Mild 15 – 25 °C</li>
+          <li><span class="dot" style="background:#ff9f1c"></span> Warm 25 – 32 °C</li>
+          <li><span class="dot" style="background:#e63946"></span> Hot &gt; 32 °C</li>
+          <li><span class="dot sq" style="background:#8b5cf6"></span> Searched place (marker with ring)</li>
+        </ul>
+      </section>
+
+      <section class="panel small">
+        <h2>Data Source</h2>
+        <p>Open-Meteo <code>current</code> weather: temperature, relative humidity and wind speed.</p>
+        <p id="updated" class="muted">Last updated: —</p>
+      </section>
+    </aside>
+
+    <div class="map-wrap">
+      <div id="map" class="map"></div>
+      <div class="layer-switch" id="layerSwitch">
+        <button data-layer="street" class="active">🗺️ Street</button>
+        <button data-layer="terrain">⛰️ Terrain</button>
+        <button data-layer="satellite">🛰️ Satellite</button>
+      </div>
+      <div id="popup" class="ol-popup">
+        <button id="popup-closer" class="popup-closer" aria-label="Close">×</button>
+        <div id="popup-content"></div>
+      </div>
+      <div id="error" class="error hidden"></div>
+    </div>
+  </main>
+
+  <footer class="footer">Assignment No. 3 (Lab) &middot; Web GIS &middot; Map data © OpenStreetMap contributors &middot; Weather data by Open-Meteo.com</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
